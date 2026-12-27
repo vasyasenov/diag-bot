@@ -12,7 +12,7 @@ function msg(m){const d=el('div','m '+m.who);if(m.photo){const f=el('div','ph');
  return d}
 const PINS=[['Марка',u=>u.brand],['Разъём',u=>u.conn],['Год',u=>u.year],['Прибор',u=>u.items.length?(u.many?'варианты':'выбран'):''],['Блок и операция',u=>u.ops]];
 function draw(){
- const log=$('#log');log.replaceChildren(...s.msgs.map(msg));log.scrollTop=log.scrollHeight;
+ const log=$('#log');log.replaceChildren(...s.msgs.map(msg));
  $('#state').textContent=s.done?'Передано сотруднику, бот молчит':'Отвечает бот';$('#state').className=s.done?'off':'';
  $('#hints').replaceChildren(...(s.done||s.msgs.length>1?[]:HINTS).map(h=>{const b=el('button','',h);b.type='button';b.onclick=()=>send({text:h});return b}));
  const u=summary(s),x=$('#sum');$('#pins').replaceChildren(...PINS.map(([k,f])=>{const v=f(u),p=el('div',v?'on':'');p.append(el('i'),el('b','',k),el('span','',v?String(v):'неизвестно'));return p}));
@@ -21,7 +21,7 @@ function draw(){
  else{const dl=el('dl'),row=(k,v)=>{if(!v)return;dl.append(el('dt','',k),el('dd','',v))};row('Почему передано',s.reason);row(u.many?'Показаны варианты':'Товары',u.items.map(i=>`${i.n}, ${rub(i.p)}`).join('; '));row('Сумма',u.sum?rub(u.sum):'');row('Осталось узнать',u.open.join(', '));
   const L=leadOf(s);row('Лид в CRM',L?`${L.TITLE}${L.OPPORTUNITY?', '+rub(L.OPPORTUNITY):''}`:'не создан: марка и товар неизвестны');x.append(dl)}
  $('#r').hidden=!s.done;
- const c=n*cost(MODEL.answer)+photos*cost(MODEL.photo);x.append(el('p','use',`Этот диалог: ${n} ${pl(n,'ответ','ответа','ответов')}${photos?`, ${photos} фото`:''}, примерно ${c.toFixed(2).replace('.',',')} ₽ за модель`))}
+ const c=n*cost(MODEL.answer)+photos*cost(MODEL.photo);x.append(el('p','use',`Этот диалог: ${n} ${pl(n,'ответ','ответа','ответов')}${photos?`, ${photos} фото`:''}, примерно ${c.toFixed(2).replace('.',',')} ₽ за модель`));log.scrollTop=log.scrollHeight}
 const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
 function send(i){const was=s.done;turn(s,i,env());if(!was&&!env().fail&&!env().limit){n++;if(i.photo)photos++}draw()}
 $('#f').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(!v)return $('#q').focus();$('#q').value='';send({text:v})};
